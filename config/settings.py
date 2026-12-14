@@ -29,10 +29,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 #DEBUG = True
 
 SECRET_KEY = os.getenv('SECRET_KEY')
-DEBUG = os.getenv('DEBUG', 'False') == 'True'
-
-ALLOWED_HOSTS = []
-
+# DEBUG = os.getenv('DEBUG', 'False') == 'True'
+DEBUG = os.getenv('DEBUG', 'True') == 'True'
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
 
 # Application definition
 
@@ -43,7 +42,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    # 3rd Party Packages
+    'rest_framework',
+    # Local Applications
     'accounts',
+    'internships',
 ]
 AUTH_USER_MODEL = 'accounts.CustomUser'
 
